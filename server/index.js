@@ -1,3 +1,4 @@
+
 import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
@@ -5,6 +6,7 @@ dotenv.config()
 import cookieParser from 'cookie-parser'
 import morgan from 'morgan'
 import helmet from 'helmet'
+import connectDB from './config/connectDB.js'
 
 const app = express()
 app.use(cors({
@@ -19,7 +21,7 @@ app.use(helmet({
     crossOriginResourcePolicy : false
 }))
 
-const PORT = 8080 || process.env.PORT
+const PORT = process.env.PORT || 8080 
 
 app.get("/", (req, res)=>{
     res.json({
@@ -27,6 +29,11 @@ app.get("/", (req, res)=>{
     })
 })
 
-app.listen(PORT, ()=>{
+connectDB().then(()=>{
+    app.listen(PORT, ()=>{
     console.log("Server is running ", PORT)
 })
+})
+
+
+    
